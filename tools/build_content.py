@@ -15,7 +15,7 @@
 輸出 schema：
   {dialogues:[{id,text,cat,tags}], items:[{id,name,price,shop}],
    skills:[{id,name,slots,passive}],
-   monsters:[{id,def_id,name,map,x,y,hp,exp,atk,drop_item}],
+   monsters:[{id,def_id,name,name_big5_hex,map,x,y,hp,exp,atk,drop_item}],
    maps:[{id,walkable_value}], summary:{...}}
 
 推斷標記（誠實保留，勿當原版事實）：
@@ -31,9 +31,12 @@
     索引假設 row-major：cell = grid[y*w+x]【推斷，未對照 exe】。
     每圖生成數 = min(64, max(12, cache條目數*4))，def_id 依 cache 條目
     round-robin，sector 散佈 + hash 選格，同圖座標不重複。
-  - 怪物 name：def_id 與 cd9 檔名無對照表，name 為 cd9 去重名池
-    （含道具/資源類貼圖名，如寶箱/木箱）依 def_id hash deterministic
-    指派【推斷對應】，同 def_id 跨圖同名。
+  - 怪物 name：def_id 公式【推斷】def=族基底(A0/B49/C99/D149)+編號
+    （cache 值 1..14/50..76/100..119 段長恰等於 A/B/C 檔數
+    14/27/20，地圖語意佐證，見 convert_fho_sprites.py 檔頭）；
+    name 為對應 M_*.cd9 檔頭貼圖名清理後名稱，與 www sprite
+    label 對齊；name_big5_hex 為 Big5 編碼（www 以 Big5 解
+    213/214 名稱欄，12B 截斷由 server fixed_name 處理）。
   - 怪物 hp/exp/atk/drop_item：公式/hash 推斷（見 monster_stats），
     def_id 順序不假設強弱，同 def_id 跨圖數值一致；
     drop_item 自第一塊有名物品（id<2500）hash 選取，保證為真物品 id。
@@ -186,19 +189,34 @@ def parse_hash_records(text):
     return recs
 
 
-def monster_name_pool(data_dir):
-    """M_*.cd9 檔頭 Big5 貼圖名 -> 去重名池（去 .tga 與編輯後綴，排序 deterministic）。"""
-    names = []
+# def_id 公式【推斷】（證據見 convert_fho_sprites.py 檔頭）：
+# def = 族基底(A0/B49/C99/D149) + 編號
+MONSTER_FAMILY_BASE = {"A": 0, "B": 49, "C": 99, "D": 149}
+MONSTER_FAMILY_COUNT = {"A": 14, "B": 27, "C": 20, "D": 11}
+
+
+def clean_monster_label(tex_name):
+    """貼圖名 -> 顯示名（與 convert_fho_sprites.py clean_label 一致）。"""
+    s = re.sub(r"\.tga$", "", tex_name, flags=re.I)
+    s = re.sub(r"[-_]?(TGA|編輯用|人類方).*$", "", s)
+    s = re.sub(r"(總表完成|總表|總合|總和|拷貝|完成|編輯用)+$", "", s)
+    s = re.sub(r"^(不用編|N-)", "", s).strip()
+    s = re.sub(r"^\d+", "", s).strip()
+    s = s.split(" ")[0] if " " in s else s
+    return s or tex_name
+
+
+def monster_labels(data_dir):
+    """def_id -> (stem, 顯示名)：M_*.cd9 檔頭 Big5 貼圖名清理。"""
+    labels = {}
     for path in sorted(data_dir.glob("M_*.cd9")):
+        m = re.match(r"M_([ABCD])(\d\d\d)$", path.stem)
+        assert m, path.stem
+        def_id = MONSTER_FAMILY_BASE[m.group(1)] + int(m.group(2))
         raw = path.read_bytes().split(b"\x00")[0]
-        name = raw.decode("big5", errors="replace")
-        name = re.sub(r"\.tga$", "", name, flags=re.I)
-        name = re.sub(r"[-_]?(TGA|編輯用|人類方).*$", "", name)
-        name = re.sub(r"(總和|總表|總合|拷貝)+$", "", name)
-        name = re.sub(r"^(不用編|N-)", "", name).strip()
-        if name and name not in names:
-            names.append(name)
-    return names
+        name = clean_monster_label(raw.decode("big5", errors="replace"))
+        labels[def_id] = (path.stem, name)
+    return labels
 
 
 # ---------------------------------------------------------------- 主流程
@@ -252,9 +270,9 @@ def build(client_dir):
         vals = struct.unpack("<300i", cache_raw[rec * 1200:(rec + 1) * 1200])
         cache.append([v for v in vals if v != -1])
 
-    name_pool = monster_name_pool(data_dir)
+    labels = monster_labels(data_dir)
     drop_pool = [i["id"] for i in items if i["id"] < 2500]
-    assert name_pool and drop_pool
+    assert labels and drop_pool
 
     maps, monsters = [], []
     per_map = {}
@@ -274,7 +292,9 @@ def build(client_dir):
         for def_id, x, y in spawns:
             monsters.append({
                 "id": next_id, "def_id": def_id,
-                "name": name_pool[_hash_int("fho-mon-name", def_id) % len(name_pool)],
+                "name": labels[def_id][1],
+                "name_big5_hex": labels[def_id][1].encode(
+                    "big5", errors="replace").hex(),
                 "map": map_id, "x": x, "y": y,
                 **monster_stats(def_id),
                 "drop_item": drop_pool[_hash_int("fho-drop", def_id) % len(drop_pool)],
@@ -302,7 +322,7 @@ def build(client_dir):
             "monster_maps_nonempty": sum(1 for v in per_map.values() if v["monsters"]),
             "monster_cache_entries": sum(len(cache[m]) for m in range(21)),
             "monster_def_ids": len({m["def_id"] for m in monsters}),
-            "monster_name_pool": len(name_pool),
+            "monster_labels": len(labels),
         },
         "per_map": per_map,
         "inference_notes": {
@@ -313,7 +333,7 @@ def build(client_dir):
             "skill_slots": "Skill.dat header byte3【推斷技能格需求】；passive 依 SkillDesc.cat 說明「被動技能」標記；Skill.ctn 256筆僅取有名128（排除 無/UnKnown）",
             "monster_cache": "MonsterCache.dat 76800B 解析為 64筆x300個i32（-1空槽）【推斷形狀】，非空18筆落在筆2..20內，對齊21張地圖 index（圖0/1/12空）；def_id 語意為怪物定義 id【推斷】",
             "monster_coord": "【推斷座標，blk真格】座標生成但保證落在 blk 值=1 的格（值1=可行走【推斷】源自AO/神劍對照，2/3/4語意未定不使用）；索引 row-major grid[y*w+x]【推斷】；每圖生成 min(64,max(12,條目*4)) 隻，def_id 依 cache 條目 round-robin，sector 散佈+hash 選格，同圖不重複",
-            "monster_name": "def_id 與 M_*.cd9 無對照表；name 自 cd9 檔頭貼圖名去重名池（含寶箱/木箱等道具資源類）依 def_id hash deterministic 指派【推斷對應】，同 def 跨圖同名",
+            "monster_name": "def_id 公式【推斷】def=族基底(A0/B49/C99/D149)+編號（cache 段長與 A/B/C 檔數精確吻合+地圖語意佐證）；name 為對應 M_*.cd9 貼圖名清理後名稱，與 www sprite label 對齊，name_big5_hex 供 214 名稱欄 Big5 下發",
             "monster_stats": "【推斷公式】level_est=5+(def_id*37)%46；hp=30+18*lv+(def_id%7)*10；exp=10+8*lv；atk=3+lv//2；drop_item 自第一塊有名物品（id<2500）依 def_id hash 選取。def_id 順序不假設強弱，同 def 跨圖一致",
         },
     }

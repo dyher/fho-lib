@@ -6,7 +6,7 @@
 # WS Game 握手/再驗 (2010【弱推斷】, key ISFHOSYS, marker 0x00)
 # → 角色列表 2x36B → 創角 cmd32(slot+36B)/刪角 cmd34（空槽才測，
 # 測完刪掉）→ 選角 cmd31(slot) → 210(888)/211(784)/分頁 →
-# cmd44 進圖 AOI (NPCx4/怪x2) →
+# cmd44 進圖 AOI (NPCx4/怪x2，def_id 須對映 sprite_manifest) →
 # cmd50 聊天100/移動101/攻擊102/NPC（自己收到廣播，移回原位）。
 # 依 2026-12-26 反組譯實測（../封包表.md），
 # 未執行原版 exe、真 client 未實測。www/ws 預設 18084/5995，
@@ -15,6 +15,7 @@
 # 用法：python3 tools/fho_ws_e2e.py [www_port] [ws_port] [login_port] [game_port]
 import base64
 import hashlib
+import json
 import os
 import socket
 import struct
@@ -254,6 +255,28 @@ def main():
             assert status == 200, (asset, status)
             print(f"  ok assets/{asset} {len(body)}B")
 
+    # sprite 真幀 manifest（convert_fho_sprites.py）：97 sprite、
+    # def 對映全覆蓋；玩家 body/head 與一張怪物 PNG 實抓驗證
+    status, _head, body = http_get("/assets/sprite_manifest.json")
+    assert status == 200, ("sprite_manifest.json", status)
+    sman = json.loads(body)
+    assert len(sman["sprites"]) == 97, len(sman["sprites"])
+    assert len(sman["def_id_map"]) == 72, len(sman["def_id_map"])
+    assert len(sman["npc_def_id_map"]) == 21
+    assert sman["unmapped_defs"] == []
+    assert sman["inventory"]["spawn_coverage"] == [892, 892]
+    for key in ("body_male2", "body_female2", "head_male1",
+                "head_female1"):
+        assert key in sman["sprites"], key
+    print(f"  ok sprite_manifest.json {len(body)}B sprites=97 "
+          f"frames={sman['total_frames']} def=72 npcdef=21")
+    for asset in ("sprites/body_male2.png", "sprites/m_c006.png",
+                  "sprites/npc_001.png"):
+        status, _head, body = http_get("/assets/" + asset)
+        assert status == 200 and body[:8] == b"\x89PNG\r\n\x1a\n", \
+            (asset, status, body[:8])
+        print(f"  ok assets/{asset} {len(body)}B PNG")
+
     print(f"[login] WS -> {HOST}:{LOGIN_PORT} acct=hero")
     login = WsConn(HOST, LOGIN_PORT, b"ISFHO", marker=0xFF)
     body = login.expect(5, "Login 主動 magic")
@@ -334,7 +357,12 @@ def main():
             eid = struct.unpack("<I", p[0:4])[0]
             nm = p[4:16].split(b"\0")[0].decode("big5", "replace")
             ex, ey = struct.unpack("<HH", p[16:20])
-            print(f"  {'NPC' if op == 213 else '怪'} id={eid} {nm} ({ex},{ey})")
+            def_id = struct.unpack("<H", p[20:22])[0]
+            table = "npc_def_id_map" if op == 213 else "def_id_map"
+            hit = sman[table].get(str(def_id))
+            assert hit, (op, eid, def_id, "def 未對映 sprite")
+            print(f"  {'NPC' if op == 213 else '怪'} id={eid} {nm} "
+                  f"({ex},{ey}) def={def_id} sprite={hit['sprite']}")
 
     print("[game] 聊天 + 移動 + 攻擊 + NPC（自己收到廣播）")
     text = ("ws hello %d" % int(time.time())).encode()

@@ -55,6 +55,7 @@ dotnet <NeolithSharp>/neolith-sharp.dll -f config.fho
 python3 tools/fho_client_e2e.py   # 模擬 client 全流程（TCP）
 python3 tools/fho_ws_e2e.py       # www/WS 全流程（HTTP+wsproxy）
 python3 tools/convert_fho_assets.py --out www/assets  # 重產資產（只讀 client，不執行 exe）
+python3 tools/convert_fho_sprites.py  # 重產 sprite 真幀（www/assets/sprites/ + sprite_manifest.json）
 ```
 
 env：FHO_LOGIN_PORT / FHO_GAME_PORT / FHO_PUBLIC_IP /
@@ -68,10 +69,16 @@ FHO_WWW_PORT（預設 18084，0 停用）/ FHO_WS_PORT（預設 5995，
    登入→選伺服器（新宿區）→角色列表（可創角 cmd32/刪角 cmd34）→
    選角 cmd31 進圖（出生圖休息區【骨架推斷】，出生 100,100）。
 3. 操作：點格子或方向鍵/WASD 移動、點怪物攻擊、點 NPC
-   對話、聊天框 Enter 送出；NPC/怪物名稱色點與 HP 條、
-   玩家圖 assets/body_male2.png、地圖 assets/map1.png+json、
+   對話、聊天框 Enter 送出；sprite 真幀（.cd 幀表切分，
+   `assets/sprite_manifest.json` 97 張/14,566 幀：玩家
+   body2+head1 八向站/走、怪物 72 張依 def_id、NPC 21 張
+   依 def_id 四向播幀，PNG 懶載入；未對映/未載入/全透明
+   fallback 色點）、名稱與 HP 條、地圖 assets/map1.png+json、
    登入背景 assets/loginbg.png（LoginBG4_800 巫女裝，800×600）。
-   背包/裝備/技能/勢力為骨架面板。
+   背包/裝備/技能/勢力為骨架面板。def_id 公式【推斷】
+   def=族基底(A0/B49/C99/D149)+編號（cache 值 1..14/
+   50..76/100..119 段長恰等於 A/B/C 檔數 14/27/20，
+   地圖語意佐證；D 150..160 外推、NPC def=編號推斷）。
 4. 區網開啟：server 設 `FHO_PUBLIC_IP=<區網IP>`，並以該 IP
    開頁（wsproxy 白名單 127.0.0.1/localhost/FHO_PUBLIC_IP
    × login/game 實際 port）。port 覆寫時頁面可用
@@ -84,9 +91,11 @@ FHO_WWW_PORT（預設 18084，0 停用）/ FHO_WS_PORT（預設 5995，
   中華城/北神社及夜版），見 `data/seed.json`。
 - NPC：販賣機/體力販賣機/醫療販賣機/陣營登錄機
   （`NPCClientData.cat` 766 段對話命名；名稱/座標不在
-  client，座標【推斷種子】）；怪物：感染者/失控感染者
-  （名稱不在 client，MonsterCache 462 條目值 1..119，
-  【推斷種子名】；HP/exp/掉落【推斷】）。
+  client，座標【推斷種子】）；種子怪物：屍體怪1/屍體怪2
+  （def105/106=M_C006/M_C007 貼圖名，def 公式【推斷】見上；
+  MonsterCache 462 條目值 1..119；HP/exp/掉落【推斷】）。
+  content.json 怪物名已改為 def 對應貼圖名（與 sprite
+  label 對齊，含 name_big5_hex 下發）。
 - 物品/技能樣本：`Item.ctn`（有名 4,308，沙士/西打/可樂…）、
   `Skill.ctn`（有名 128，劍道技巧/拳擊技巧…），
   見 `data/seed.json`、`data/fho_data.json`；
@@ -107,8 +116,11 @@ x/y@96/98 沿 mori 骨架偏移【推斷】）、C2S 176 與 S2C 364/365
 分頁摘要 op246/265/266 與地面物品 op280 形狀仍為骨架推斷
 （與實測推進量 246=4、265/266=4+4n 不符，待後批校準）；
 www client 瀏覽器未實測（JS 語法檢查 + WS e2e 驗證協定面）；
-出生圖/座標、NPC/怪物名稱與座標、blk 格值 2/3/4 語意與
-body sheet 格切分未解析；HP/MP 與怪物 HP server 未下發
+出生圖/座標、NPC 名稱與座標、blk 格值 2/3/4 語意未解析；
+sprite def_id 公式/NPC def/方向列序為推斷（目測合成驗證，
+未經真 client 校準），M_B021..023 txb 僅單層部件 stand
+循環閃爍、npc_021 原圖全黑 fallback 色點、MC_* 變色版
+70 張未轉；HP/MP 與怪物 HP server 未下發
 （www 顯示骨架預設/只畫框）；Patch server（11043）未做；伺服器列表名稱「新宿區」以
 utf-8 下發（真 client 預期 Big5 未校準，www 可讀）。
 
