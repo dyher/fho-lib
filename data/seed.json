@@ -1,0 +1,304 @@
+{
+ "spawn": {
+  "map": 1,
+  "map_name": "休息區（出生圖【骨架推斷】，未確認）",
+  "x": 100,
+  "y": 100
+ },
+ "maps": [
+  {
+   "id": 0,
+   "name": "GM房間",
+   "name_big5_hex": "474da9d0b6a1"
+  },
+  {
+   "id": 1,
+   "name": "休息區",
+   "name_big5_hex": "a5f0aea7b0cf"
+  },
+  {
+   "id": 2,
+   "name": "低窪區",
+   "name_big5_hex": "a743badab0cf"
+  },
+  {
+   "id": 3,
+   "name": "校園新手區",
+   "name_big5_hex": "aed5b6e9b773a4e2b0cf"
+  },
+  {
+   "id": 4,
+   "name": "公園區",
+   "name_big5_hex": "a4bdb6e9b0cf"
+  },
+  {
+   "id": 5,
+   "name": "商業區",
+   "name_big5_hex": "b0d3b77eb0cf"
+  },
+  {
+   "id": 6,
+   "name": "住宅區",
+   "name_big5_hex": "a6eda676b0cf"
+  },
+  {
+   "id": 7,
+   "name": "低窪區-夜",
+   "name_big5_hex": "a743badab0cf2da95d"
+  },
+  {
+   "id": 8,
+   "name": "校園區-夜",
+   "name_big5_hex": "aed5b6e9b0cf2da95d"
+  },
+  {
+   "id": 9,
+   "name": "公園區-夜",
+   "name_big5_hex": "a4bdb6e9b0cf2da95d"
+  },
+  {
+   "id": 10,
+   "name": "商業區-夜",
+   "name_big5_hex": "b0d3b77eb0cf2da95d"
+  },
+  {
+   "id": 11,
+   "name": "住宅區-夜",
+   "name_big5_hex": "a6eda676b0cf2da95d"
+  },
+  {
+   "id": 12,
+   "name": "後山",
+   "name_big5_hex": "abe1a473"
+  },
+  {
+   "id": 13,
+   "name": "原宿區",
+   "name_big5_hex": "adecb14ab0cf"
+  },
+  {
+   "id": 14,
+   "name": "原宿區-夜",
+   "name_big5_hex": "adecb14ab0cf2da95d"
+  },
+  {
+   "id": 15,
+   "name": "女子學院",
+   "name_big5_hex": "a46ba46cbec7b07c"
+  },
+  {
+   "id": 16,
+   "name": "女子學院-夜",
+   "name_big5_hex": "a46ba46cbec7b07c2da95d"
+  },
+  {
+   "id": 17,
+   "name": "中華城",
+   "name_big5_hex": "a4a4b5d8abb0"
+  },
+  {
+   "id": 18,
+   "name": "中華城-夜",
+   "name_big5_hex": "a4a4b5d8abb02da95d"
+  },
+  {
+   "id": 19,
+   "name": "北神社",
+   "name_big5_hex": "a55fafabaac0"
+  },
+  {
+   "id": 20,
+   "name": "北神社-夜",
+   "name_big5_hex": "a55fafabaac02da95d"
+  }
+ ],
+ "npcs": [
+  {
+   "id": 2001,
+   "name": "販賣機",
+   "name_big5_hex": "b363bde6bef7",
+   "x": 102,
+   "y": 100,
+   "def_id": 1
+  },
+  {
+   "id": 2002,
+   "name": "體力販賣機",
+   "name_big5_hex": "c5e9a44fb363bde6bef7",
+   "x": 105,
+   "y": 102,
+   "def_id": 2
+  },
+  {
+   "id": 2003,
+   "name": "醫療販賣機",
+   "name_big5_hex": "c2e5c0f8b363bde6bef7",
+   "x": 98,
+   "y": 103,
+   "def_id": 3
+  },
+  {
+   "id": 2004,
+   "name": "陣營登錄機",
+   "name_big5_hex": "b07dc0e7b56ebffdbef7",
+   "x": 103,
+   "y": 106,
+   "def_id": 4
+  }
+ ],
+ "monsters": [
+  {
+   "id": 3001,
+   "name": "感染者",
+   "name_big5_hex": "b750ac56aacc",
+   "x": 110,
+   "y": 105,
+   "def_id": 1,
+   "hp": 30,
+   "exp": 20,
+   "drop_item": 1,
+   "atk": 3
+  },
+  {
+   "id": 3002,
+   "name": "失控感染者",
+   "name_big5_hex": "a5a2b1b1b750ac56aacc",
+   "x": 115,
+   "y": 108,
+   "def_id": 2,
+   "hp": 60,
+   "exp": 50,
+   "drop_item": 7,
+   "atk": 3
+  }
+ ],
+ "items_sample": [
+  {
+   "id": 1,
+   "name": "沙士"
+  },
+  {
+   "id": 2,
+   "name": "西打"
+  },
+  {
+   "id": 3,
+   "name": "可樂"
+  },
+  {
+   "id": 4,
+   "name": "魷魚絲"
+  },
+  {
+   "id": 5,
+   "name": "牛肉乾"
+  },
+  {
+   "id": 6,
+   "name": "營養口糧"
+  },
+  {
+   "id": 7,
+   "name": "蘇打餅乾"
+  },
+  {
+   "id": 8,
+   "name": "熱狗"
+  },
+  {
+   "id": 9,
+   "name": "糖果桶"
+  },
+  {
+   "id": 10,
+   "name": "食品組合"
+  },
+  {
+   "id": 11,
+   "name": "軍用口糧"
+  }
+ ],
+ "skills_sample": [
+  {
+   "id": 1,
+   "name": "劍道技巧"
+  },
+  {
+   "id": 2,
+   "name": "拳擊技巧"
+  },
+  {
+   "id": 3,
+   "name": "投擲技巧"
+  },
+  {
+   "id": 4,
+   "name": "調氣呼吸法"
+  },
+  {
+   "id": 5,
+   "name": "肌肉耐力"
+  },
+  {
+   "id": 6,
+   "name": "迴避能力"
+  },
+  {
+   "id": 7,
+   "name": "運動技巧"
+  },
+  {
+   "id": 8,
+   "name": "偽裝技巧"
+  },
+  {
+   "id": 9,
+   "name": "醫療知識"
+  },
+  {
+   "id": 10,
+   "name": "藥物知識"
+  },
+  {
+   "id": 11,
+   "name": "感染學"
+  },
+  {
+   "id": 12,
+   "name": "經脈知識"
+  },
+  {
+   "id": 13,
+   "name": "人體知識"
+  },
+  {
+   "id": 14,
+   "name": "擺攤買賣學"
+  },
+  {
+   "id": 15,
+   "name": "群眾指揮學"
+  },
+  {
+   "id": 16,
+   "name": "紫微斗數"
+  },
+  {
+   "id": 17,
+   "name": "歌唱技巧"
+  },
+  {
+   "id": 18,
+   "name": "準確打擊"
+  },
+  {
+   "id": 19,
+   "name": "劍氣刃"
+  },
+  {
+   "id": 20,
+   "name": "自殘醒腦"
+  }
+ ],
+ "note": "地圖名 21 張萃取自 Message.cat 地圖名段（GM房間/休息區/低窪區/校園新手區/公園區/商業區/住宅區/後山/原宿區/女子學院/中華城/北神社及夜版）；NPC 名稱/座標不在 client，種子依 NPCClientData.cat 販賣機對話（766 段）命名；怪物名稱不在 client（MonsterCache 462 條目、值 1..119），感染者為【推斷種子名】；物品/技能名來自 Item.ctn（有名 4308）/Skill.ctn（有名 128）萃取。出生圖未確認，骨架暫用休息區 Map01 (100,100)【推斷】（校園新手區 Map03 為候選）。成人內容不納入種子。"
+}

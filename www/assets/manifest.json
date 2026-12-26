@@ -1,0 +1,1732 @@
+{
+ "note": "末日大逃殺 FHO 分級資產；由 tools/convert_fho_assets.py 產出，只讀 client 檔、未執行 exe。未解析項目已誠實標記。",
+ "spawn": null,
+ "spawn_note": "出生圖/座標未確認，不推斷",
+ "stats": {
+  "txb": {
+   "total": 998,
+   "ok": 998,
+   "by_fmt_total": {
+    "1": 782,
+    "3": 216
+   },
+   "by_fmt_ok": {
+    "1": 782,
+    "3": 216
+   },
+   "by_top_dir_total": {
+    "Char": 269,
+    "Effect": 39,
+    "Map": 602,
+    "Texture": 88
+   },
+   "by_top_dir_ok": {
+    "Char": 269,
+    "Effect": 39,
+    "Map": 602,
+    "Texture": 88
+   },
+   "tail": {
+    "with_truevision_tail": 977,
+    "no_tail": 21
+   },
+   "variants_ok": {
+    "palette": 782,
+    "rgba": 216
+   },
+   "fmt1_palette_alpha": {
+    "palette_alpha_varies": 332,
+    "palette_alpha_all255": 450
+   },
+   "fmt1_palette_alpha_note": "全 255 者透明度疑似靠 color-key（黑/洋紅）於 runtime 處理，未驗證",
+   "failures": []
+  },
+  "blk": {
+   "total": 21,
+   "ok": 21,
+   "value_counts_all": {
+    "0": 1775500,
+    "1": 9822764,
+    "2": 1049634,
+    "3": 251888,
+    "4": 289116
+   },
+   "value_note": "格值 0..4 語意未確認（Map00 僅 0/1，其餘多為 0..4）",
+   "failures": []
+  },
+  "other_formats": {
+   "(none)": {
+    "count": 1,
+    "bytes": 25342,
+    "top_dirs": {
+     "遊戲相關資料": 1
+    },
+    "head4_top": [
+     [
+      "....",
+      1
+     ]
+    ],
+    "parsed": false
+   },
+   ".avi": {
+    "count": 4,
+    "bytes": 123141112,
+    "top_dirs": {
+     "GameShow": 4
+    },
+    "head4_top": [
+     [
+      "RIFF",
+      4
+     ]
+    ],
+    "parsed": false
+   },
+   ".blk": {
+    "count": 21,
+    "bytes": 13189070,
+    "top_dirs": {
+     "Map": 21
+    },
+    "head4_top": [
+     [
+      "....",
+      12
+     ],
+     [
+      "[...",
+      2
+     ],
+     [
+      "Z...",
+      2
+     ]
+    ],
+    "parsed": true
+   },
+   ".bmp": {
+    "count": 10,
+    "bytes": 13496958,
+    "top_dirs": {
+     "GameShow": 10
+    },
+    "head4_top": [
+     [
+      "BM8.",
+      7
+     ],
+     [
+      "BM6.",
+      1
+     ],
+     [
+      "BMx.",
+      1
+     ]
+    ],
+    "parsed": false
+   },
+   ".cat": {
+    "count": 9,
+    "bytes": 351702,
+    "top_dirs": {
+     "Char": 4,
+     "Data": 5
+    },
+    "head4_top": [
+     [
+      "x..}",
+      3
+     ],
+     [
+      "x...",
+      1
+     ],
+     [
+      "x.MV",
+      1
+     ]
+    ],
+    "parsed": false
+   },
+   ".cd1": {
+    "count": 34,
+    "bytes": 2597124,
+    "top_dirs": {
+     "Data": 34
+    },
+    "head4_top": [
+     [
+      ".k..",
+      17
+     ],
+     [
+      ".k.H",
+      17
+     ]
+    ],
+    "parsed": false
+   },
+   ".cd2": {
+    "count": 10,
+    "bytes": 592080,
+    "top_dirs": {
+     "Data": 10
+    },
+    "head4_top": [
+     [
+      "new.",
+      10
+     ]
+    ],
+    "parsed": false
+   },
+   ".cd3": {
+    "count": 24,
+    "bytes": 590064,
+    "top_dirs": {
+     "Data": 24
+    },
+    "head4_top": [
+     [
+      ".Z..",
+      24
+     ]
+    ],
+    "parsed": false
+   },
+   ".cd4": {
+    "count": 1,
+    "bytes": 270876,
+    "top_dirs": {
+     "Data": 1
+    },
+    "head4_top": [
+     [
+      "Helm",
+      1
+     ]
+    ],
+    "parsed": false
+   },
+   ".cd5": {
+    "count": 21,
+    "bytes": 1480836,
+    "top_dirs": {
+     "Data": 21
+    },
+    "head4_top": [
+     [
+      ".c..",
+      14
+     ],
+     [
+      "....",
+      3
+     ],
+     [
+      ".i..",
+      1
+     ]
+    ],
+    "parsed": false
+   },
+   ".cd6": {
+    "count": 39,
+    "bytes": 149736,
+    "top_dirs": {
+     "Data": 39
+    },
+    "head4_top": [
+     [
+      "....",
+      15
+     ],
+     [
+      ".C..",
+      3
+     ],
+     [
+      "...k",
+      2
+     ]
+    ],
+    "parsed": false
+   },
+   ".cd7": {
+    "count": 1,
+    "bytes": 248136,
+    "top_dirs": {
+     "Data": 1
+    },
+    "head4_top": [
+     [
+      "....",
+      1
+     ]
+    ],
+    "parsed": false
+   },
+   ".cd8": {
+    "count": 4,
+    "bytes": 184864,
+    "top_dirs": {
+     "Data": 4
+    },
+    "head4_top": [
+     [
+      "new.",
+      4
+     ]
+    ],
+    "parsed": false
+   },
+   ".cd9": {
+    "count": 72,
+    "bytes": 6601332,
+    "top_dirs": {
+     "Data": 72
+    },
+    "head4_top": [
+     [
+      "....",
+      12
+     ],
+     [
+      "M_B0",
+      6
+     ],
+     [
+      ".U..",
+      6
+     ]
+    ],
+    "parsed": false
+   },
+   ".css": {
+    "count": 5,
+    "bytes": 37103,
+    "top_dirs": {
+     "遊戲相關資料": 5
+    },
+    "head4_top": [
+     [
+      "/*GP",
+      1
+     ],
+     [
+      ".top",
+      1
+     ],
+     [
+      ".CAB",
+      1
+     ]
+    ],
+    "parsed": false
+   },
+   ".ctn": {
+    "count": 4,
+    "bytes": 113472,
+    "top_dirs": {
+     "Char": 2,
+     "Data": 2
+    },
+    "head4_top": [
+     [
+      "x.t.",
+      1
+     ],
+     [
+      "x.M.",
+      1
+     ],
+     [
+      "x.t}",
+      1
+     ]
+    ],
+    "parsed": false
+   },
+   ".dat": {
+    "count": 5,
+    "bytes": 384640,
+    "top_dirs": {
+     "Char": 2,
+     "Data": 2,
+     "Uninstall": 1
+    },
+    "head4_top": [
+     [
+      "....",
+      4
+     ],
+     [
+      "..P.",
+      1
+     ]
+    ],
+    "parsed": false
+   },
+   ".exe": {
+    "count": 4,
+    "bytes": 6316032,
+    "top_dirs": {
+     ".": 4
+    },
+    "head4_top": [
+     [
+      "MZ..",
+      4
+     ]
+    ],
+    "parsed": false
+   },
+   ".gif": {
+    "count": 26,
+    "bytes": 11799,
+    "top_dirs": {
+     "遊戲相關資料": 26
+    },
+    "head4_top": [
+     [
+      "GIF8",
+      26
+     ]
+    ],
+    "parsed": false
+   },
+   ".htm": {
+    "count": 1,
+    "bytes": 408716,
+    "top_dirs": {
+     "遊戲相關資料": 1
+    },
+    "head4_top": [
+     [
+      "<!DO",
+      1
+     ]
+    ],
+    "parsed": false
+   },
+   ".ini": {
+    "count": 1,
+    "bytes": 555,
+    "top_dirs": {
+     ".": 1
+    },
+    "head4_top": [
+     [
+      "; ..",
+      1
+     ]
+    ],
+    "parsed": false
+   },
+   ".jpg": {
+    "count": 4,
+    "bytes": 110296,
+    "top_dirs": {
+     "Uninstall": 2,
+     "遊戲相關資料": 2
+    },
+    "head4_top": [
+     [
+      "....",
+      4
+     ]
+    ],
+    "parsed": false
+   },
+   ".js": {
+    "count": 27,
+    "bytes": 180894,
+    "top_dirs": {
+     "遊戲相關資料": 27
+    },
+    "head4_top": [
+     [
+      "func",
+      9
+     ],
+     [
+      "var ",
+      3
+     ],
+     [
+      "  va",
+      3
+     ]
+    ],
+    "parsed": false
+   },
+   ".log": {
+    "count": 2,
+    "bytes": 130,
+    "top_dirs": {
+     ".": 2
+    },
+    "head4_top": [
+     [
+      "20H4",
+      1
+     ],
+     [
+      "22H4",
+      1
+     ]
+    ],
+    "parsed": false
+   },
+   ".me2": {
+    "count": 21,
+    "bytes": 49320845,
+    "top_dirs": {
+     "Map": 21
+    },
+    "head4_top": [
+     [
+      "x..]",
+      10
+     ],
+     [
+      "x..}",
+      10
+     ],
+     [
+      "x...",
+      1
+     ]
+    ],
+    "parsed": true
+   },
+   ".mp3": {
+    "count": 21,
+    "bytes": 33034428,
+    "top_dirs": {
+     "Bgm": 21
+    },
+    "head4_top": [
+     [
+      "....",
+      10
+     ],
+     [
+      "...p",
+      5
+     ],
+     [
+      "...P",
+      4
+     ]
+    ],
+    "parsed": false
+   },
+   ".png": {
+    "count": 16,
+    "bytes": 417856,
+    "top_dirs": {
+     "遊戲相關資料": 16
+    },
+    "head4_top": [
+     [
+      ".PNG",
+      16
+     ]
+    ],
+    "parsed": false
+   },
+   ".txb": {
+    "count": 998,
+    "bytes": 58295708,
+    "top_dirs": {
+     "Char": 269,
+     "Effect": 39,
+     "Map": 602,
+     "Texture": 88
+    },
+    "head4_top": [
+     [
+      "TXB ",
+      998
+     ]
+    ],
+    "parsed": true
+   },
+   ".txt": {
+    "count": 2,
+    "bytes": 11799,
+    "top_dirs": {
+     ".": 2
+    },
+    "head4_top": [
+     [
+      "Dire",
+      1
+     ],
+     [
+      "....",
+      1
+     ]
+    ],
+    "parsed": false
+   },
+   ".ver": {
+    "count": 1,
+    "bytes": 4,
+    "top_dirs": {
+     ".": 1
+    },
+    "head4_top": [
+     [
+      "....",
+      1
+     ]
+    ],
+    "parsed": false
+   },
+   ".wav": {
+    "count": 76,
+    "bytes": 10450811,
+    "top_dirs": {
+     "Sound": 76
+    },
+    "head4_top": [
+     [
+      "RIFF",
+      76
+     ]
+    ],
+    "parsed": false
+   },
+   ".xml": {
+    "count": 1,
+    "bytes": 266216,
+    "top_dirs": {
+     "Uninstall": 1
+    },
+    "head4_top": [
+     [
+      "<SUF",
+      1
+     ]
+    ],
+    "parsed": false
+   }
+  },
+  "other_formats_note": "parsed=false 者僅盤點未解析：Data/*.cd1..cd9 疑似角色/怪物/技能動作定義、*.cat/*.ctn/*.dat 為資料表、Bgm/*.mp3 與 Sound/*.wav 為音樂音效、GameShow/*.bmp/*.avi 為宣傳圖/影片、遊戲相關資料/ 為攻略 htm 與其附檔；exe 不執行。"
+ },
+ "me2": {
+  "total": 21,
+  "zlib_mel2_and_names_ok": 21,
+  "map_textures_txb_count": 539,
+  "files": [
+   {
+    "file": "Map00.Me2",
+    "size": 2961605,
+    "zlib_ok": true,
+    "decompressed_size": 10823824,
+    "magic_ok": true,
+    "header_u32": {
+     "texture_name_count": 166,
+     "count_b_unparsed": 454,
+     "count_c_unparsed": 216
+    },
+    "header_floats_16_40_unverified": [
+     0.5,
+     0.5,
+     6.0638,
+     121.6472,
+     121.4525,
+     20.6225
+    ],
+    "texture_names_parsed": 166,
+    "texture_names_complete": true,
+    "names_end_offset": 2440,
+    "unparsed_bytes_after_names": 10821384,
+    "textures_found_in_map_textures": 166,
+    "textures_missing_count": 0,
+    "textures_missing_sample": [],
+    "note": "貼圖名清單之後的幾何/物件區段未解析"
+   },
+   {
+    "file": "Map01.Me2",
+    "size": 493998,
+    "zlib_ok": true,
+    "decompressed_size": 2073942,
+    "magic_ok": true,
+    "header_u32": {
+     "texture_name_count": 87,
+     "count_b_unparsed": 308,
+     "count_c_unparsed": 2635
+    },
+    "header_floats_16_40_unverified": [
+     0.5,
+     0.5,
+     -6.9207,
+     383.1398,
+     490.3881,
+     43.1968
+    ],
+    "texture_names_parsed": 87,
+    "texture_names_complete": true,
+    "names_end_offset": 1778,
+    "unparsed_bytes_after_names": 2072164,
+    "textures_found_in_map_textures": 87,
+    "textures_missing_count": 0,
+    "textures_missing_sample": [],
+    "note": "貼圖名清單之後的幾何/物件區段未解析"
+   },
+   {
+    "file": "Map02.Me2",
+    "size": 2888559,
+    "zlib_ok": true,
+    "decompressed_size": 10803410,
+    "magic_ok": true,
+    "header_u32": {
+     "texture_name_count": 152,
+     "count_b_unparsed": 920,
+     "count_c_unparsed": 190
+    },
+    "header_floats_16_40_unverified": [
+     0.5,
+     0.5,
+     -1.542,
+     857.8016,
+     872.6058,
+     132.9907
+    ],
+    "texture_names_parsed": 152,
+    "texture_names_complete": true,
+    "names_end_offset": 2234,
+    "unparsed_bytes_after_names": 10801176,
+    "textures_found_in_map_textures": 152,
+    "textures_missing_count": 0,
+    "textures_missing_sample": [],
+    "note": "貼圖名清單之後的幾何/物件區段未解析"
+   },
+   {
+    "file": "Map03.Me2",
+    "size": 2803478,
+    "zlib_ok": true,
+    "decompressed_size": 10576343,
+    "magic_ok": true,
+    "header_u32": {
+     "texture_name_count": 191,
+     "count_b_unparsed": 899,
+     "count_c_unparsed": 177
+    },
+    "header_floats_16_40_unverified": [
+     0.5,
+     0.5,
+     -20.7604,
+     856.7805,
+     878.5465,
+     114.5503
+    ],
+    "texture_names_parsed": 191,
+    "texture_names_complete": true,
+    "names_end_offset": 2807,
+    "unparsed_bytes_after_names": 10573536,
+    "textures_found_in_map_textures": 191,
+    "textures_missing_count": 0,
+    "textures_missing_sample": [],
+    "note": "貼圖名清單之後的幾何/物件區段未解析"
+   },
+   {
+    "file": "Map04.Me2",
+    "size": 3201817,
+    "zlib_ok": true,
+    "decompressed_size": 12371580,
+    "magic_ok": true,
+    "header_u32": {
+     "texture_name_count": 182,
+     "count_b_unparsed": 1064,
+     "count_c_unparsed": 214
+    },
+    "header_floats_16_40_unverified": [
+     0.5,
+     0.5,
+     -6.976,
+     967.7451,
+     968.3219,
+     114.5503
+    ],
+    "texture_names_parsed": 182,
+    "texture_names_complete": true,
+    "names_end_offset": 2676,
+    "unparsed_bytes_after_names": 12368904,
+    "textures_found_in_map_textures": 182,
+    "textures_missing_count": 0,
+    "textures_missing_sample": [],
+    "note": "貼圖名清單之後的幾何/物件區段未解析"
+   },
+   {
+    "file": "Map05.Me2",
+    "size": 3344659,
+    "zlib_ok": true,
+    "decompressed_size": 12045217,
+    "magic_ok": true,
+    "header_u32": {
+     "texture_name_count": 179,
+     "count_b_unparsed": 1069,
+     "count_c_unparsed": 210
+    },
+    "header_floats_16_40_unverified": [
+     0.5,
+     0.5,
+     -3.8063,
+     967.8849,
+     825.0464,
+     96.0973
+    ],
+    "texture_names_parsed": 179,
+    "texture_names_complete": true,
+    "names_end_offset": 2629,
+    "unparsed_bytes_after_names": 12042588,
+    "textures_found_in_map_textures": 179,
+    "textures_missing_count": 0,
+    "textures_missing_sample": [],
+    "note": "貼圖名清單之後的幾何/物件區段未解析"
+   },
+   {
+    "file": "Map06.Me2",
+    "size": 3374834,
+    "zlib_ok": true,
+    "decompressed_size": 12658628,
+    "magic_ok": true,
+    "header_u32": {
+     "texture_name_count": 166,
+     "count_b_unparsed": 1027,
+     "count_c_unparsed": 216
+    },
+    "header_floats_16_40_unverified": [
+     0.5,
+     0.5,
+     -1.9196,
+     969.6781,
+     968.1203,
+     114.5503
+    ],
+    "texture_names_parsed": 166,
+    "texture_names_complete": true,
+    "names_end_offset": 2440,
+    "unparsed_bytes_after_names": 12656188,
+    "textures_found_in_map_textures": 166,
+    "textures_missing_count": 0,
+    "textures_missing_sample": [],
+    "note": "貼圖名清單之後的幾何/物件區段未解析"
+   },
+   {
+    "file": "Map07.Me2",
+    "size": 2888559,
+    "zlib_ok": true,
+    "decompressed_size": 10803410,
+    "magic_ok": true,
+    "header_u32": {
+     "texture_name_count": 152,
+     "count_b_unparsed": 920,
+     "count_c_unparsed": 190
+    },
+    "header_floats_16_40_unverified": [
+     0.5,
+     0.5,
+     -1.542,
+     857.8016,
+     872.6058,
+     132.9907
+    ],
+    "texture_names_parsed": 152,
+    "texture_names_complete": true,
+    "names_end_offset": 2234,
+    "unparsed_bytes_after_names": 10801176,
+    "textures_found_in_map_textures": 152,
+    "textures_missing_count": 0,
+    "textures_missing_sample": [],
+    "note": "貼圖名清單之後的幾何/物件區段未解析"
+   },
+   {
+    "file": "Map08.Me2",
+    "size": 2803478,
+    "zlib_ok": true,
+    "decompressed_size": 10576343,
+    "magic_ok": true,
+    "header_u32": {
+     "texture_name_count": 191,
+     "count_b_unparsed": 899,
+     "count_c_unparsed": 177
+    },
+    "header_floats_16_40_unverified": [
+     0.5,
+     0.5,
+     -20.7604,
+     856.7805,
+     878.5465,
+     114.5503
+    ],
+    "texture_names_parsed": 191,
+    "texture_names_complete": true,
+    "names_end_offset": 2807,
+    "unparsed_bytes_after_names": 10573536,
+    "textures_found_in_map_textures": 191,
+    "textures_missing_count": 0,
+    "textures_missing_sample": [],
+    "note": "貼圖名清單之後的幾何/物件區段未解析"
+   },
+   {
+    "file": "Map09.Me2",
+    "size": 3201817,
+    "zlib_ok": true,
+    "decompressed_size": 12371580,
+    "magic_ok": true,
+    "header_u32": {
+     "texture_name_count": 182,
+     "count_b_unparsed": 1064,
+     "count_c_unparsed": 214
+    },
+    "header_floats_16_40_unverified": [
+     0.5,
+     0.5,
+     -6.976,
+     967.7451,
+     968.3219,
+     114.5503
+    ],
+    "texture_names_parsed": 182,
+    "texture_names_complete": true,
+    "names_end_offset": 2676,
+    "unparsed_bytes_after_names": 12368904,
+    "textures_found_in_map_textures": 182,
+    "textures_missing_count": 0,
+    "textures_missing_sample": [],
+    "note": "貼圖名清單之後的幾何/物件區段未解析"
+   },
+   {
+    "file": "Map10.Me2",
+    "size": 3344659,
+    "zlib_ok": true,
+    "decompressed_size": 12045217,
+    "magic_ok": true,
+    "header_u32": {
+     "texture_name_count": 179,
+     "count_b_unparsed": 1069,
+     "count_c_unparsed": 210
+    },
+    "header_floats_16_40_unverified": [
+     0.5,
+     0.5,
+     -3.8063,
+     967.8849,
+     825.0464,
+     96.0973
+    ],
+    "texture_names_parsed": 179,
+    "texture_names_complete": true,
+    "names_end_offset": 2629,
+    "unparsed_bytes_after_names": 12042588,
+    "textures_found_in_map_textures": 179,
+    "textures_missing_count": 0,
+    "textures_missing_sample": [],
+    "note": "貼圖名清單之後的幾何/物件區段未解析"
+   },
+   {
+    "file": "Map11.Me2",
+    "size": 3374834,
+    "zlib_ok": true,
+    "decompressed_size": 12658628,
+    "magic_ok": true,
+    "header_u32": {
+     "texture_name_count": 166,
+     "count_b_unparsed": 1027,
+     "count_c_unparsed": 216
+    },
+    "header_floats_16_40_unverified": [
+     0.5,
+     0.5,
+     -1.9196,
+     969.6781,
+     968.1203,
+     114.5503
+    ],
+    "texture_names_parsed": 166,
+    "texture_names_complete": true,
+    "names_end_offset": 2440,
+    "unparsed_bytes_after_names": 12656188,
+    "textures_found_in_map_textures": 166,
+    "textures_missing_count": 0,
+    "textures_missing_sample": [],
+    "note": "貼圖名清單之後的幾何/物件區段未解析"
+   },
+   {
+    "file": "Map12.Me2",
+    "size": 1129860,
+    "zlib_ok": true,
+    "decompressed_size": 2578679,
+    "magic_ok": true,
+    "header_u32": {
+     "texture_name_count": 101,
+     "count_b_unparsed": 370,
+     "count_c_unparsed": 2089
+    },
+    "header_floats_16_40_unverified": [
+     0.5,
+     0.5,
+     -21.9822,
+     423.3391,
+     423.3391,
+     48.5428
+    ],
+    "texture_names_parsed": 101,
+    "texture_names_complete": true,
+    "names_end_offset": 2243,
+    "unparsed_bytes_after_names": 2576436,
+    "textures_found_in_map_textures": 101,
+    "textures_missing_count": 0,
+    "textures_missing_sample": [],
+    "note": "貼圖名清單之後的幾何/物件區段未解析"
+   },
+   {
+    "file": "Map13.Me2",
+    "size": 2261185,
+    "zlib_ok": true,
+    "decompressed_size": 8779383,
+    "magic_ok": true,
+    "header_u32": {
+     "texture_name_count": 151,
+     "count_b_unparsed": 919,
+     "count_c_unparsed": 183
+    },
+    "header_floats_16_40_unverified": [
+     0.5,
+     0.5,
+     -3.8063,
+     825.0464,
+     777.6505,
+     47.6562
+    ],
+    "texture_names_parsed": 151,
+    "texture_names_complete": true,
+    "names_end_offset": 2231,
+    "unparsed_bytes_after_names": 8777152,
+    "textures_found_in_map_textures": 151,
+    "textures_missing_count": 0,
+    "textures_missing_sample": [],
+    "note": "貼圖名清單之後的幾何/物件區段未解析"
+   },
+   {
+    "file": "Map14.Me2",
+    "size": 2261185,
+    "zlib_ok": true,
+    "decompressed_size": 8779383,
+    "magic_ok": true,
+    "header_u32": {
+     "texture_name_count": 151,
+     "count_b_unparsed": 919,
+     "count_c_unparsed": 183
+    },
+    "header_floats_16_40_unverified": [
+     0.5,
+     0.5,
+     -3.8063,
+     825.0464,
+     777.6505,
+     47.6562
+    ],
+    "texture_names_parsed": 151,
+    "texture_names_complete": true,
+    "names_end_offset": 2231,
+    "unparsed_bytes_after_names": 8777152,
+    "textures_found_in_map_textures": 151,
+    "textures_missing_count": 0,
+    "textures_missing_sample": [],
+    "note": "貼圖名清單之後的幾何/物件區段未解析"
+   },
+   {
+    "file": "Map15.Me2",
+    "size": 1290114,
+    "zlib_ok": true,
+    "decompressed_size": 4879323,
+    "magic_ok": true,
+    "header_u32": {
+     "texture_name_count": 137,
+     "count_b_unparsed": 625,
+     "count_c_unparsed": 124
+    },
+    "header_floats_16_40_unverified": [
+     0.5,
+     0.5,
+     -20.0002,
+     828.6996,
+     572.3068,
+     114.5503
+    ],
+    "texture_names_parsed": 137,
+    "texture_names_complete": true,
+    "names_end_offset": 2023,
+    "unparsed_bytes_after_names": 4877300,
+    "textures_found_in_map_textures": 137,
+    "textures_missing_count": 0,
+    "textures_missing_sample": [],
+    "note": "貼圖名清單之後的幾何/物件區段未解析"
+   },
+   {
+    "file": "Map16.Me2",
+    "size": 1290114,
+    "zlib_ok": true,
+    "decompressed_size": 4879323,
+    "magic_ok": true,
+    "header_u32": {
+     "texture_name_count": 137,
+     "count_b_unparsed": 625,
+     "count_c_unparsed": 124
+    },
+    "header_floats_16_40_unverified": [
+     0.5,
+     0.5,
+     -20.0002,
+     828.6996,
+     572.3068,
+     114.5503
+    ],
+    "texture_names_parsed": 137,
+    "texture_names_complete": true,
+    "names_end_offset": 2023,
+    "unparsed_bytes_after_names": 4877300,
+    "textures_found_in_map_textures": 137,
+    "textures_missing_count": 0,
+    "textures_missing_sample": [],
+    "note": "貼圖名清單之後的幾何/物件區段未解析"
+   },
+   {
+    "file": "Map17.Me2",
+    "size": 1597575,
+    "zlib_ok": true,
+    "decompressed_size": 6505156,
+    "magic_ok": true,
+    "header_u32": {
+     "texture_name_count": 133,
+     "count_b_unparsed": 886,
+     "count_c_unparsed": 237
+    },
+    "header_floats_16_40_unverified": [
+     0.5,
+     0.5,
+     -4.0,
+     737.8255,
+     737.8258,
+     114.5503
+    ],
+    "texture_names_parsed": 133,
+    "texture_names_complete": true,
+    "names_end_offset": 2008,
+    "unparsed_bytes_after_names": 6503148,
+    "textures_found_in_map_textures": 133,
+    "textures_missing_count": 0,
+    "textures_missing_sample": [],
+    "note": "貼圖名清單之後的幾何/物件區段未解析"
+   },
+   {
+    "file": "Map18.Me2",
+    "size": 1597575,
+    "zlib_ok": true,
+    "decompressed_size": 6505156,
+    "magic_ok": true,
+    "header_u32": {
+     "texture_name_count": 133,
+     "count_b_unparsed": 886,
+     "count_c_unparsed": 237
+    },
+    "header_floats_16_40_unverified": [
+     0.5,
+     0.5,
+     -4.0,
+     737.8255,
+     737.8258,
+     114.5503
+    ],
+    "texture_names_parsed": 133,
+    "texture_names_complete": true,
+    "names_end_offset": 2008,
+    "unparsed_bytes_after_names": 6503148,
+    "textures_found_in_map_textures": 133,
+    "textures_missing_count": 0,
+    "textures_missing_sample": [],
+    "note": "貼圖名清單之後的幾何/物件區段未解析"
+   },
+   {
+    "file": "Map19.Me2",
+    "size": 1605470,
+    "zlib_ok": true,
+    "decompressed_size": 6523478,
+    "magic_ok": true,
+    "header_u32": {
+     "texture_name_count": 118,
+     "count_b_unparsed": 775,
+     "count_c_unparsed": 180
+    },
+    "header_floats_16_40_unverified": [
+     0.5,
+     0.5,
+     -4.0,
+     737.8257,
+     737.8254,
+     114.5503
+    ],
+    "texture_names_parsed": 118,
+    "texture_names_complete": true,
+    "names_end_offset": 1738,
+    "unparsed_bytes_after_names": 6521740,
+    "textures_found_in_map_textures": 114,
+    "textures_missing_count": 4,
+    "textures_missing_sample": [
+     "a019.tga",
+     "a027.tga",
+     "b101.tga",
+     "b102.tga"
+    ],
+    "note": "貼圖名清單之後的幾何/物件區段未解析"
+   },
+   {
+    "file": "Map20.Me2",
+    "size": 1605470,
+    "zlib_ok": true,
+    "decompressed_size": 6523478,
+    "magic_ok": true,
+    "header_u32": {
+     "texture_name_count": 118,
+     "count_b_unparsed": 775,
+     "count_c_unparsed": 180
+    },
+    "header_floats_16_40_unverified": [
+     0.5,
+     0.5,
+     -4.0,
+     737.8257,
+     737.8254,
+     114.5503
+    ],
+    "texture_names_parsed": 118,
+    "texture_names_complete": true,
+    "names_end_offset": 1738,
+    "unparsed_bytes_after_names": 6521740,
+    "textures_found_in_map_textures": 114,
+    "textures_missing_count": 4,
+    "textures_missing_sample": [
+     "a019.tga",
+     "a027.tga",
+     "b101.tga",
+     "b102.tga"
+    ],
+    "note": "貼圖名清單之後的幾何/物件區段未解析"
+   }
+  ]
+ },
+ "maps": [
+  {
+   "id": 0,
+   "name": "Map00（地圖名未萃取）",
+   "files": {
+    "txb": true,
+    "original_txb": true,
+    "shadow_txb": true,
+    "blk": true,
+    "me2": true
+   },
+   "duplicate_of": null
+  },
+  {
+   "id": 1,
+   "name": "Map01（地圖名未萃取）",
+   "files": {
+    "txb": true,
+    "original_txb": true,
+    "shadow_txb": true,
+    "blk": true,
+    "me2": true
+   },
+   "duplicate_of": null
+  },
+  {
+   "id": 2,
+   "name": "Map02（地圖名未萃取）",
+   "files": {
+    "txb": true,
+    "original_txb": true,
+    "shadow_txb": true,
+    "blk": true,
+    "me2": true
+   },
+   "duplicate_of": null
+  },
+  {
+   "id": 3,
+   "name": "Map03（地圖名未萃取）",
+   "files": {
+    "txb": true,
+    "original_txb": true,
+    "shadow_txb": true,
+    "blk": true,
+    "me2": true
+   },
+   "duplicate_of": null
+  },
+  {
+   "id": 4,
+   "name": "Map04（地圖名未萃取）",
+   "files": {
+    "txb": true,
+    "original_txb": true,
+    "shadow_txb": true,
+    "blk": true,
+    "me2": true
+   },
+   "duplicate_of": null
+  },
+  {
+   "id": 5,
+   "name": "Map05（地圖名未萃取）",
+   "files": {
+    "txb": true,
+    "original_txb": true,
+    "shadow_txb": true,
+    "blk": true,
+    "me2": true
+   },
+   "duplicate_of": null
+  },
+  {
+   "id": 6,
+   "name": "Map06（地圖名未萃取）",
+   "files": {
+    "txb": true,
+    "original_txb": true,
+    "shadow_txb": true,
+    "blk": true,
+    "me2": true
+   },
+   "duplicate_of": null
+  },
+  {
+   "id": 7,
+   "name": "Map07（地圖名未萃取）",
+   "files": {
+    "txb": true,
+    "original_txb": true,
+    "shadow_txb": true,
+    "blk": true,
+    "me2": true
+   },
+   "duplicate_of": 2
+  },
+  {
+   "id": 8,
+   "name": "Map08（地圖名未萃取）",
+   "files": {
+    "txb": true,
+    "original_txb": true,
+    "shadow_txb": true,
+    "blk": true,
+    "me2": true
+   },
+   "duplicate_of": 3
+  },
+  {
+   "id": 9,
+   "name": "Map09（地圖名未萃取）",
+   "files": {
+    "txb": true,
+    "original_txb": true,
+    "shadow_txb": true,
+    "blk": true,
+    "me2": true
+   },
+   "duplicate_of": 4
+  },
+  {
+   "id": 10,
+   "name": "Map10（地圖名未萃取）",
+   "files": {
+    "txb": true,
+    "original_txb": true,
+    "shadow_txb": true,
+    "blk": true,
+    "me2": true
+   },
+   "duplicate_of": 5
+  },
+  {
+   "id": 11,
+   "name": "Map11（地圖名未萃取）",
+   "files": {
+    "txb": true,
+    "original_txb": true,
+    "shadow_txb": true,
+    "blk": true,
+    "me2": true
+   },
+   "duplicate_of": 6
+  },
+  {
+   "id": 12,
+   "name": "Map12（地圖名未萃取）",
+   "files": {
+    "txb": true,
+    "original_txb": true,
+    "shadow_txb": true,
+    "blk": true,
+    "me2": true
+   },
+   "duplicate_of": null
+  },
+  {
+   "id": 13,
+   "name": "Map13（地圖名未萃取）",
+   "files": {
+    "txb": true,
+    "original_txb": true,
+    "shadow_txb": true,
+    "blk": true,
+    "me2": true
+   },
+   "duplicate_of": null
+  },
+  {
+   "id": 14,
+   "name": "Map14（地圖名未萃取）",
+   "files": {
+    "txb": true,
+    "original_txb": true,
+    "shadow_txb": true,
+    "blk": true,
+    "me2": true
+   },
+   "duplicate_of": 13
+  },
+  {
+   "id": 15,
+   "name": "Map15（地圖名未萃取）",
+   "files": {
+    "txb": true,
+    "original_txb": true,
+    "shadow_txb": true,
+    "blk": true,
+    "me2": true
+   },
+   "duplicate_of": null
+  },
+  {
+   "id": 16,
+   "name": "Map16（地圖名未萃取）",
+   "files": {
+    "txb": true,
+    "original_txb": true,
+    "shadow_txb": true,
+    "blk": true,
+    "me2": true
+   },
+   "duplicate_of": 15
+  },
+  {
+   "id": 17,
+   "name": "Map17（地圖名未萃取）",
+   "files": {
+    "txb": true,
+    "original_txb": true,
+    "shadow_txb": true,
+    "blk": true,
+    "me2": true
+   },
+   "duplicate_of": null
+  },
+  {
+   "id": 18,
+   "name": "Map18（地圖名未萃取）",
+   "files": {
+    "txb": true,
+    "original_txb": true,
+    "shadow_txb": true,
+    "blk": true,
+    "me2": true
+   },
+   "duplicate_of": 17
+  },
+  {
+   "id": 19,
+   "name": "Map19（地圖名未萃取）",
+   "files": {
+    "txb": true,
+    "original_txb": true,
+    "shadow_txb": true,
+    "blk": true,
+    "me2": true
+   },
+   "duplicate_of": null
+  },
+  {
+   "id": 20,
+   "name": "Map20（地圖名未萃取）",
+   "files": {
+    "txb": true,
+    "original_txb": true,
+    "shadow_txb": true,
+    "blk": true,
+    "me2": true
+   },
+   "duplicate_of": 19
+  }
+ ],
+ "assets": [
+  {
+   "file": "loginbg.png",
+   "source": "Texture/LoginBG4_800.txb",
+   "width": 800,
+   "height": 600,
+   "bytes": 113931,
+   "png_method": "quantize-256",
+   "source_fmt": 1,
+   "source_size": [
+    1024,
+    1024
+   ],
+   "fixed_crop_box": [
+    0,
+    0,
+    800,
+    600
+   ],
+   "magenta_key_pixels": 0,
+   "transparent_pixels": 0,
+   "note": "LoginBG4_800 登入背景（1024 畫布固定框裁 800x600，alpha 全 255 不能 alpha 裁）；候選目視後僅此張為一般背景，其餘 LoginBG* 不納入，Kiwi_* 為 logo、desktop* 為 Now Loading、Declaration_* 為條款頁"
+  },
+  {
+   "file": "map0.png",
+   "source": "Map/Map00.txb",
+   "width": 62,
+   "height": 62,
+   "bytes": 9233,
+   "png_method": "lossless-optimize",
+   "source_fmt": 3,
+   "source_size": [
+    256,
+    256
+   ],
+   "alpha_crop_box": [
+    0,
+    0,
+    62,
+    62
+   ],
+   "magenta_key_pixels": 0,
+   "transparent_pixels": 0,
+   "map_id": 0,
+   "map_name": "Map00",
+   "note": "小地圖（alpha 裁後約 blk 尺寸一半），非全圖地面貼圖；地面貼圖在 Map/Textures/ 未轉"
+  },
+  {
+   "file": "map0.json",
+   "source": "Map/Map00.blk",
+   "map_id": 0,
+   "map_name": "Map00",
+   "width": 123,
+   "height": 123,
+   "bytes": 1478,
+   "encoding": "rle",
+   "encoding_sizes": {
+    "rle_json_bytes": 1209,
+    "base64_bytes": 20172
+   },
+   "value_counts": {
+    "0": 927,
+    "1": 14202
+   }
+  },
+  {
+   "file": "map1.png",
+   "source": "Map/Map01.txb",
+   "width": 193,
+   "height": 246,
+   "bytes": 88403,
+   "png_method": "lossless-optimize",
+   "source_fmt": 3,
+   "source_size": [
+    512,
+    512
+   ],
+   "alpha_crop_box": [
+    0,
+    0,
+    193,
+    246
+   ],
+   "magenta_key_pixels": 0,
+   "transparent_pixels": 0,
+   "map_id": 1,
+   "map_name": "Map01",
+   "note": "小地圖（alpha 裁後約 blk 尺寸一半），非全圖地面貼圖；地面貼圖在 Map/Textures/ 未轉"
+  },
+  {
+   "file": "map1_shadow.png",
+   "source": "Map/Map01Shadow.txb",
+   "width": 512,
+   "height": 512,
+   "bytes": 25529,
+   "png_method": "lossless-optimize",
+   "source_fmt": 3,
+   "source_size": [
+    512,
+    512
+   ],
+   "magenta_key_pixels": 0,
+   "transparent_pixels": 0,
+   "map_id": 1,
+   "map_name": "Map01",
+   "note": "Shadow 圖無 TRUEVISION 尾；alpha 全滿，陰影語意/疊圖方式未驗證"
+  },
+  {
+   "file": "map1.json",
+   "source": "Map/Map01.blk",
+   "map_id": 1,
+   "map_name": "Map01",
+   "width": 385,
+   "height": 492,
+   "bytes": 9137,
+   "encoding": "rle",
+   "encoding_sizes": {
+    "rle_json_bytes": 8839,
+    "base64_bytes": 252560
+   },
+   "value_counts": {
+    "0": 140596,
+    "1": 45854,
+    "2": 17,
+    "3": 1821,
+    "4": 1132
+   }
+  },
+  {
+   "file": "map12.png",
+   "source": "Map/Map12.txb",
+   "width": 214,
+   "height": 213,
+   "bytes": 104594,
+   "png_method": "lossless-optimize",
+   "source_fmt": 3,
+   "source_size": [
+    512,
+    512
+   ],
+   "alpha_crop_box": [
+    0,
+    0,
+    214,
+    213
+   ],
+   "magenta_key_pixels": 0,
+   "transparent_pixels": 0,
+   "map_id": 12,
+   "map_name": "Map12",
+   "note": "小地圖（alpha 裁後約 blk 尺寸一半），非全圖地面貼圖；地面貼圖在 Map/Textures/ 未轉"
+  },
+  {
+   "file": "map12.json",
+   "source": "Map/Map12.blk",
+   "map_id": 12,
+   "map_name": "Map12",
+   "width": 425,
+   "height": 425,
+   "bytes": 24596,
+   "encoding": "rle",
+   "encoding_sizes": {
+    "rle_json_bytes": 24295,
+    "base64_bytes": 240836
+   },
+   "value_counts": {
+    "0": 34319,
+    "1": 97172,
+    "2": 13549,
+    "3": 34629,
+    "4": 956
+   }
+  },
+  {
+   "file": "map2.png",
+   "source": "Map/Map02.txb",
+   "width": 431,
+   "height": 438,
+   "bytes": 283663,
+   "png_method": "lossless-optimize",
+   "source_fmt": 3,
+   "source_size": [
+    512,
+    512
+   ],
+   "alpha_crop_box": [
+    0,
+    0,
+    431,
+    438
+   ],
+   "magenta_key_pixels": 0,
+   "transparent_pixels": 0,
+   "map_id": 2,
+   "map_name": "Map02（大圖代表，與 Map07 內容重複）",
+   "note": "小地圖（alpha 裁後約 blk 尺寸一半），非全圖地面貼圖；地面貼圖在 Map/Textures/ 未轉"
+  },
+  {
+   "file": "map2.json",
+   "source": "Map/Map02.blk",
+   "map_id": 2,
+   "map_name": "Map02（大圖代表，與 Map07 內容重複）",
+   "width": 859,
+   "height": 874,
+   "bytes": 61350,
+   "encoding": "rle",
+   "encoding_sizes": {
+    "rle_json_bytes": 61045,
+    "base64_bytes": 1001024
+   },
+   "value_counts": {
+    "0": 81872,
+    "1": 566884,
+    "2": 73432,
+    "3": 12204,
+    "4": 16374
+   }
+  },
+  {
+   "file": "body_male2.png",
+   "source": "Char/BodyMale2.txb",
+   "width": 512,
+   "height": 1024,
+   "bytes": 114409,
+   "png_method": "lossless-optimize",
+   "source_fmt": 1,
+   "source_size": [
+    512,
+    1024
+   ],
+   "magenta_key_pixels": 0,
+   "transparent_pixels": 0,
+   "note": "動作 sprite sheet 512x1024，格切分未解析（對應 Data/BodyMale2.cd1）；無 BodyMale1.txb"
+  },
+  {
+   "file": "body_female2.png",
+   "source": "Char/BodyFemale2.txb",
+   "width": 512,
+   "height": 1024,
+   "bytes": 117306,
+   "png_method": "lossless-optimize",
+   "source_fmt": 1,
+   "source_size": [
+    512,
+    1024
+   ],
+   "magenta_key_pixels": 0,
+   "transparent_pixels": 0,
+   "note": "動作 sprite sheet 512x1024，格切分未解析（對應 Data/BodyFemale2.cd1）；無 BodyFemale1.txb"
+  }
+ ],
+ "assets_total_bytes": 953629
+}

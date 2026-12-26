@@ -1,0 +1,5 @@
+// telnet 連線物件佔位：末日大逃殺走 binary 協定（Login 11041 實測 /
+// Game 2010【推斷】），
+// config 未開 telnet port，本檔僅滿足 master connect() 形狀。
+
+void logon() { }

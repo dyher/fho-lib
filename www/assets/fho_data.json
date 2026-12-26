@@ -1,0 +1,530 @@
+{
+ "skills": {
+  "1": {
+   "id": 1,
+   "name": "劍道技巧",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "2": {
+   "id": 2,
+   "name": "拳擊技巧",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "3": {
+   "id": 3,
+   "name": "投擲技巧",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "4": {
+   "id": 4,
+   "name": "調氣呼吸法",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "5": {
+   "id": 5,
+   "name": "肌肉耐力",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "6": {
+   "id": 6,
+   "name": "迴避能力",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "7": {
+   "id": 7,
+   "name": "運動技巧",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "8": {
+   "id": 8,
+   "name": "偽裝技巧",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "9": {
+   "id": 9,
+   "name": "醫療知識",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "10": {
+   "id": 10,
+   "name": "藥物知識",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "11": {
+   "id": 11,
+   "name": "感染學",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "12": {
+   "id": 12,
+   "name": "經脈知識",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "13": {
+   "id": 13,
+   "name": "人體知識",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "14": {
+   "id": 14,
+   "name": "擺攤買賣學",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "15": {
+   "id": 15,
+   "name": "群眾指揮學",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "16": {
+   "id": 16,
+   "name": "紫微斗數",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "17": {
+   "id": 17,
+   "name": "歌唱技巧",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "18": {
+   "id": 18,
+   "name": "準確打擊",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "19": {
+   "id": 19,
+   "name": "劍氣刃",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "20": {
+   "id": 20,
+   "name": "自殘醒腦",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "21": {
+   "id": 21,
+   "name": "迴旋斬",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "22": {
+   "id": 22,
+   "name": "弧月斬",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "23": {
+   "id": 23,
+   "name": "刀梢敲擊",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "24": {
+   "id": 24,
+   "name": "連續刺擊",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "25": {
+   "id": 25,
+   "name": "震波斬",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "26": {
+   "id": 26,
+   "name": "加速劍切",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "27": {
+   "id": 27,
+   "name": "專注一擊",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "28": {
+   "id": 28,
+   "name": "Z字斬",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "29": {
+   "id": 29,
+   "name": "擲沙術",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "30": {
+   "id": 30,
+   "name": "飛燕突刺",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "31": {
+   "id": 31,
+   "name": "昇龍斬",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "32": {
+   "id": 32,
+   "name": "投擲擊落",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "33": {
+   "id": 33,
+   "name": "櫻花劍舞",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "34": {
+   "id": 34,
+   "name": "玉女劍心術",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "35": {
+   "id": 35,
+   "name": "金剛劍心術",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "36": {
+   "id": 36,
+   "name": "雙掌奪白刃",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "37": {
+   "id": 37,
+   "name": "精準擊落",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "38": {
+   "id": 38,
+   "name": "左右連擊",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "39": {
+   "id": 39,
+   "name": "下勾重擊",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "40": {
+   "id": 40,
+   "name": "推擊",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "41": {
+   "id": 41,
+   "name": "鷹眼打拳",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "42": {
+   "id": 42,
+   "name": "聚氣攻擊",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "43": {
+   "id": 43,
+   "name": "快速打擊",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "44": {
+   "id": 44,
+   "name": "翔龍拳",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "45": {
+   "id": 45,
+   "name": "鋼鐵呼吸法",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "46": {
+   "id": 46,
+   "name": "北斗拳法",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "47": {
+   "id": 47,
+   "name": "南斗掌法",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "48": {
+   "id": 48,
+   "name": "暴裂血拳",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "49": {
+   "id": 49,
+   "name": "關節打擊技",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "50": {
+   "id": 50,
+   "name": "蝴蝶雲步",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "51": {
+   "id": 51,
+   "name": "毒蛇刺拳",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "52": {
+   "id": 52,
+   "name": "女將鬥氣盾",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "53": {
+   "id": 53,
+   "name": "男將鬥氣盾",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "54": {
+   "id": 54,
+   "name": "投擲",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "55": {
+   "id": 55,
+   "name": "遠投",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "56": {
+   "id": 56,
+   "name": "毒氣丟擲",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "57": {
+   "id": 57,
+   "name": "燃燒丟擲",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "58": {
+   "id": 58,
+   "name": "快速投",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "59": {
+   "id": 59,
+   "name": "閃電暴投",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  },
+  "60": {
+   "id": 60,
+   "name": "麻醉針攻擊",
+   "slots": 1,
+   "passive": 1,
+   "cap_common": 5,
+   "cap_battle": 10
+  }
+ },
+ "items": {
+  "1": "沙士",
+  "2": "西打",
+  "3": "可樂",
+  "4": "魷魚絲",
+  "5": "牛肉乾",
+  "6": "營養口糧",
+  "7": "蘇打餅乾",
+  "8": "熱狗",
+  "9": "糖果桶",
+  "10": "食品組合",
+  "11": "軍用口糧"
+ },
+ "shop": [
+  {
+   "item_id": 1,
+   "name": "沙士",
+   "price": 10
+  },
+  {
+   "item_id": 2,
+   "name": "西打",
+   "price": 10
+  },
+  {
+   "item_id": 3,
+   "name": "可樂",
+   "price": 15
+  },
+  {
+   "item_id": 4,
+   "name": "魷魚絲",
+   "price": 20
+  },
+  {
+   "item_id": 6,
+   "name": "營養口糧",
+   "price": 25
+  },
+  {
+   "item_id": 5,
+   "name": "牛肉乾",
+   "price": 30
+  }
+ ],
+ "note": "技能名 Skill.ctn 萃取（有名 128 取前 60 樣本）；slots=1/cap 為【佔位推斷】（Skill.dat 256x216B 未解析）；物品名 Item.ctn 萃取（有名 4308 取樣本）；商店為 NPCClientData.cat 販賣機對話（體力販賣機）種子，價格【推斷】，貨幣金錢（Message.cat；金幣為商城幣、另計）。"
+}

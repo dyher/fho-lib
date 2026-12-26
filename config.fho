@@ -1,0 +1,19 @@
+# 末日大逃殺重寫骨架（NeolithSharp driver + LPC，mori-lib 平移）。
+# 啟動（在 fho-lib 目錄）：
+#   dotnet <NeolithSharp>/neolith-sharp.dll -f config.fho
+# Login :11041（IPData.ini 實測）  Game :2010【弱推斷，未實測】
+# Patch :11043（IPData.ini）本骨架不開 Patch server。
+# www :18084 / wsproxy :5995（避開神劍 18082/5997、末日聖戰 18083/5996，見 adm/boot.lpc）
+name : FHOonline
+mud ip : 0.0.0.0
+port number : 0
+mudlib directory : .
+master file : /adm/obj/master
+simulated efun file : /adm/simul_efun
+log directory : /log
+include directories : /include
+global include file : <globals.h>
+default fail message : What?
+maximum evaluation cost : 3000000
+maximum call depth : 100
+heartbeat interval : 1
