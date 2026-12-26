@@ -179,3 +179,61 @@ int query_item_qty(int aid, int slot, int iid) {
         + aid + " AND slot=" + slot + " AND item_id=" + iid);
     return rows < 1 ? 0 : db_fetch(db, 1)[0];
 }
+// ---- 內容深化：任務旗標/公會/市政（持久化）----
+void setup_content_state() {
+    setup_state();
+    db_exec(db, "CREATE TABLE IF NOT EXISTS char_flags("
+        "account_id INTEGER, slot INTEGER, flag TEXT, value TEXT,"
+        "PRIMARY KEY(account_id,slot,flag))");
+    db_exec(db, "CREATE TABLE IF NOT EXISTS guilds("
+        "name TEXT PRIMARY KEY, leader TEXT, faction INTEGER DEFAULT 0,"
+        "created INTEGER DEFAULT 0)");
+    db_exec(db, "CREATE TABLE IF NOT EXISTS city_state("
+        "id INTEGER PRIMARY KEY, mayor TEXT DEFAULT '',"
+        "tax INTEGER DEFAULT 5, treasury INTEGER DEFAULT 0)");
+    db_exec(db, "INSERT OR IGNORE INTO city_state(id) VALUES(1)");
+}
+string query_flag(int aid, int slot, string flag) {
+    setup_content_state();
+    int rows = db_exec(db, "SELECT value FROM char_flags WHERE account_id="
+        + aid + " AND slot=" + slot + " AND flag='" + esc(flag) + "'");
+    return rows < 1 ? "" : "" + db_fetch(db, 1)[0];
+}
+void save_flag(int aid, int slot, string flag, string value) {
+    setup_content_state();
+    db_exec(db, "INSERT OR REPLACE INTO char_flags VALUES(" + aid + ","
+        + slot + ",'" + esc(flag) + "','" + esc(value) + "')");
+}
+int query_flag_int(int aid, int slot, string flag) {
+    int n; return sscanf(query_flag(aid, slot, flag), "%d", n) ? n : 0;
+}
+int create_guild(string name, string leader, int faction) {
+    setup_content_state();
+    if (!name || name == "" || strlen(name) > 24) return 0;
+    int rows = db_exec(db, "SELECT name FROM guilds WHERE name='"
+        + esc(name) + "'");
+    if (rows >= 1) return 0;
+    db_exec(db, "INSERT INTO guilds(name,leader,faction) VALUES('"
+        + esc(name) + "','" + esc(leader) + "'," + faction + ")");
+    return 1;
+}
+mapping query_guild(string name) {
+    setup_content_state();
+    int rows = db_exec(db, "SELECT name,leader,faction FROM guilds"
+        " WHERE name='" + esc(name) + "'");
+    if (rows < 1) return 0;
+    mixed *r = db_fetch(db, 1);
+    return ([ "name": r[0], "leader": r[1], "faction": r[2] ]);
+}
+mapping query_city() {
+    setup_content_state();
+    db_exec(db, "SELECT mayor,tax,treasury FROM city_state WHERE id=1");
+    mixed *r = db_fetch(db, 1);
+    return ([ "mayor": r[0], "tax": r[1], "treasury": r[2] ]);
+}
+void save_city(mapping c) {
+    setup_content_state();
+    db_exec(db, "UPDATE city_state SET mayor='" + esc(c["mayor"])
+        + "',tax=" + c["tax"] + ",treasury=" + c["treasury"]
+        + " WHERE id=1");
+}

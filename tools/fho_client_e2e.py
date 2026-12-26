@@ -108,7 +108,7 @@ def expect_text(sub, tries=30):
     raise AssertionError('not found '+sub)
 chat_cmd('/mentor'); expect_text('醫療販賣機'); print('mentor ok')
 chat_cmd('/learn 1'); expect_text('劍道技巧')  # 首跑學會/重跑已學會皆含此名
-chat_cmd('/equipskill 1'); expect_text('技能格 1/25'); print('skill slots ok')
+chat_cmd('/equipskill 1'); expect_text('技能格 5/25'); print('skill slots ok')
 gid=None
 for i in range(10):
     g.send(50,struct.pack('<IHH',102,char_num,3001))
@@ -126,6 +126,15 @@ chat_cmd('/buy 0'); expect_text('買下沙士')
 chat_cmd('/sell 1'); expect_text('賣出沙士')
 chat_cmd('/faction citizen'); expect_text('已加入陣營：市民陣營')
 chat_cmd('/status'); p=expect_text('市民階級'); print('status ok')
+# 內容深化：對話事件鏈/全商店/公會/市政
+chat_cmd('/dialogue 356'); expect_text('環保概念'); print('dialogue guild ok')
+chat_cmd('/dialogue 541'); expect_text('祕書長'); print('dialogue city ok')
+chat_cmd('/shops'); expect_text('全商店'); print('shops ok')
+chat_cmd('/buyitem 351'); expect_text('買下環保概念'); print('buyitem ok')
+chat_cmd('/guild deposit'); expect_text('/50'); print('guild deposit ok')
+chat_cmd('/guild create TestGuild'); expect_text('尚未收集滿50本'); print('guild gate ok')
+chat_cmd('/city'); expect_text('市政：階級'); print('city ok')
+chat_cmd('/city apply'); expect_text('申請秘書長需'); print('city apply gate ok')
 g.send(0)
 for _ in range(20):
     c,p=g.recv()

@@ -111,3 +111,17 @@ www client 瀏覽器未實測（JS 語法檢查 + WS e2e 驗證協定面）；
 body sheet 格切分未解析；HP/MP 與怪物 HP server 未下發
 （www 顯示骨架預設/只畫框）；Patch server（11043）未做；伺服器列表名稱「新宿區」以
 utf-8 下發（真 client 預期 Big5 未校準，www 可讀）。
+
+## 內容深化（2026-12-26）
+
+`tools/build_content.py` 可重跑產 `data/content.json`：NPC 對話
+766 段事件鏈（市政27/公會13/商店165/任務23/一般528 等分類推斷，
+`/dialogue id`）、物品 4,308 五商店全表（`/shops`、`/buyitem id`，
+價格推斷）、技能 128（slots=Skill.dat header byte3【推斷】）、
+怪物 892 隻 18 圖分佈（MonsterCache 462 條目，座標推斷 blk 真格，
+AOI 依地圖）。公會：收集 50 本環保概念登記（`/guild deposit`、
+`/guild create 名稱`）；市政：市民階級、菁英推薦函（`/city comm`）、
+秘書長 lv60+9推薦函/副市長 lv70+1000萬/市長四天王信物申請
+（`/city apply`，條件依對話原文）、市長稅率 5-9/領稅收
+（`/city tax|gold|showgold`）。推導文件見
+`../內容推導補充-論壇官方.md`。

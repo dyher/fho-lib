@@ -23,7 +23,13 @@ void create() {
     fhodata = sd ? from_json(sd) : ([]);
     monsters = ([]); ground = ([]); next_ground = 4000;
     foreach (mapping m in seed["monsters"]) {
-        mapping mm = copy(m); mm["curhp"] = m["hp"]; monsters[m["id"]] = mm;
+        mapping mm = copy(m); mm["curhp"] = m["hp"]; mm["map"] = 1;
+        monsters[m["id"]] = mm;
+    }
+    // 全量怪物分佈（content.json 892隻/18圖，座標推斷 blk真格）
+    foreach (mapping m in load_object(CONTENT_D)->monsters()) {
+        mapping mm = copy(m); mm["curhp"] = m["hp"];
+        monsters[10000 + m["id"]] = mm; mm["id"] = 10000 + m["id"];
     }
 }
 void on_connect(int conn, mapping info) {
@@ -233,13 +239,17 @@ void on_load_complete(int conn, mapping packet) {
     sess["state"] = 21;
     buffer recs = allocate_buffer(0);
     foreach (mapping npc in seed["npcs"]) recs += record_addnpc(npc);
-    foreach (mixed mid in keys(monsters)) if (monsters[mid]["curhp"] > 0) recs += record_addmonster(monsters[mid]);
+    int aoi_mon = 0;
+    foreach (mixed mid in keys(monsters))
+        if (monsters[mid]["curhp"] > 0 && monsters[mid]["map"] == sess["map"]) {
+            recs += record_addmonster(monsters[mid]); aoi_mon++;
+        }
     foreach (mixed c in keys(sessions))
         if (c != conn && sessions[c]["state"] == 21)
             recs += record_addplayer(c);
     write("[fho-game] " + sess["char"]["name"] + " enter world map="
         + sess["map"] + " AOI npc=" + sizeof(seed["npcs"])
-        + " monster=" + sizeof(seed["monsters"]) + "\n");
+        + " monster=" + aoi_mon + "\n");
     send51(conn, recs);
     broadcast51(record_addplayer(conn), conn);
 }
@@ -344,12 +354,10 @@ string buf_text(buffer b) {
     return t;
 }
 mapping skill_def(int sid) {
-    foreach (mapping sk in fhodata["skills"]) if (sk["id"] == sid) return sk;
-    return 0;
+    return load_object(CONTENT_D)->skill(sid);
 }
 string item_name(int iid) {
-    string n = fhodata["items"]["" + iid];
-    return n ? n : ("物品" + iid);
+    return load_object(CONTENT_D)->item_name(iid);
 }
 buffer record_summary(int conn, int op) {
     mapping sess = sessions[conn];
@@ -414,12 +422,7 @@ void do_equip_skill(int conn, int sid) {
 // 兩大勢力（盤點/NPC 對話萃取）：市民陣營與邪惡陣營；0=未加入
 string faction_name(int f) { return ({ "未加入","市民陣營","邪惡陣營" })[f]; }
 string rank_name(int merit) {
-    // 市民階級名萃取自 Message.cat（市長/副市長/菁英市民）；門檻【推斷】
-    if (merit >= 500) return "市長";
-    if (merit >= 200) return "副市長";
-    if (merit >= 50) return "菁英市民";
-    if (merit >= 10) return "市民";
-    return "新市民";
+    return load_object(CONTENT_D)->rank_info(merit, 0)["name"];
 }
 void do_faction(int conn, int f) {
     mapping sess = sessions[conn];
@@ -456,8 +459,9 @@ void do_sell(int conn, int iid) {
     mapping sess = sessions[conn];
     if (load_object(ACCOUNT_D)->query_item_qty(sess["account_id"], sess["slot"], iid) < 1) {
         sys_msg(conn, "背包沒有" + item_name(iid) + "。"); return; }
-    int price = 10;
-    foreach (mapping s in fhodata["shop"]) if (s["item_id"] == iid) price = s["price"] / 2;
+    mapping it = load_object(CONTENT_D)->item(iid);
+    int price = it && it["price"] ? it["price"] / 2 : 10;
+    if (price < 1) price = 1;
     mapping st = load_object(ACCOUNT_D)->load_state(sess["account_id"], sess["slot"]);
     st["money"] += price;
     load_object(ACCOUNT_D)->save_state(sess["account_id"], sess["slot"], st);
@@ -529,6 +533,164 @@ void do_status(int conn) {
         + " 勢力" + faction_name(st["faction"]) + " 市民階級" + rank_name(st["merit"])
         + " 功績" + st["merit"] + " 技能格" + used_slots(conn) + "/25【推斷】");
 }
+
+// ---- 內容深化：對話事件鏈/全商店/公會/市政 ----
+void do_dialogue(int conn, int did) {
+    mapping d = load_object(CONTENT_D)->dialogue("" + did);
+    if (!d) { sys_msg(conn, "無此對話 id。"); return; }
+    string t = d["text"];
+    // record_chat 上限256 byte，長對話分段送（每段80字元內）
+    sys_msg(conn, "[對話" + did + "/" + d["cat"] + "]");
+    while (strlen(t) > 80) { sys_msg(conn, t[0..79]); t = t[80..]; }
+    if (t != "") sys_msg(conn, t);
+    if (d["cat"] == "商店") sys_msg(conn, "（/shops 看全商店，/buyitem id 購買）");
+    else if (d["cat"] == "公會") sys_msg(conn, "（/guild 看公會，/guild deposit 登記環保概念）");
+    else if (d["cat"] == "市政") sys_msg(conn, "（/city 看市政，/city apply 申請階級）");
+    else if (d["cat"] == "陣營") sys_msg(conn, "（/faction citizen|evil）");
+    else if (d["cat"] == "任務") {
+        mapping sess = sessions[conn];
+        load_object(ACCOUNT_D)->save_flag(sess["account_id"], sess["slot"],
+            "quest_" + did, "1");
+        sys_msg(conn, "（任務旗標已記錄）");
+    }
+}
+void do_shops(int conn) {
+    string t = "全商店（物品4308全表，價格推斷）：";
+    foreach (string shop in load_object(CONTENT_D)->shops())
+        t += " " + shop + "("
+            + sizeof(load_object(CONTENT_D)->shop_stock(shop)) + ")";
+    t += "（/buyitem 物品id 購買，例 /buyitem 1 沙士）";
+    sys_msg(conn, t);
+}
+void do_buyitem(int conn, int iid) {
+    mapping sess = sessions[conn];
+    mapping it = load_object(CONTENT_D)->item(iid);
+    if (!it) { sys_msg(conn, "無此物品。"); return; }
+    mapping st = load_object(ACCOUNT_D)->load_state(sess["account_id"], sess["slot"]);
+    if (st["money"] < it["price"]) { sys_msg(conn, "金錢不足，需" + it["price"] + "。"); return; }
+    st["money"] -= it["price"];
+    // 市政稅收：稅率% 進市庫【推斷接線，稅率5-9對話實測】
+    mapping city = load_object(ACCOUNT_D)->query_city();
+    city["treasury"] += it["price"] * city["tax"] / 100;
+    load_object(ACCOUNT_D)->save_city(city);
+    load_object(ACCOUNT_D)->save_state(sess["account_id"], sess["slot"], st);
+    load_object(ACCOUNT_D)->add_item(sess["account_id"], sess["slot"], iid, 1);
+    sys_msg(conn, "買下" + it["name"] + "（" + it["shop"] + "），金錢剩" + st["money"] + "。");
+    push_summaries(conn);
+}
+void do_guild(int conn, string text) {
+    mapping sess = sessions[conn];
+    int aid = sess["account_id"], slot = sess["slot"];
+    int books = load_object(ACCOUNT_D)->query_flag_int(aid, slot, "guild_books");
+    string gname = load_object(ACCOUNT_D)->query_flag(aid, slot, "guild_name");
+    if (strsrch(text, "deposit") >= 0) {
+        // 環保概念 id351-360 任一本【對話實測】
+        int found = 0;
+        for (int i = 351; i <= 360; i++)
+            if (load_object(ACCOUNT_D)->query_item_qty(aid, slot, i) > 0) found = i;
+        if (!found) { sys_msg(conn, "身上沒有環保概念系列書本。"); return; }
+        load_object(ACCOUNT_D)->add_item(aid, slot, found, -1);
+        books++;
+        load_object(ACCOUNT_D)->save_flag(aid, slot, "guild_books", "" + books);
+        sys_msg(conn, "登記環保概念一本，累計" + books + "/50。");
+        return;
+    }
+    if (strsrch(text, "create") >= 0) {
+        string name = text[14..];
+        if (books < 50) { sys_msg(conn, "尚未收集滿50本環保概念（" + books + "/50），不能建立公會。"); return; }
+        mapping st = load_object(ACCOUNT_D)->load_state(aid, slot);
+        if (!load_object(ACCOUNT_D)->create_guild(name, sess["char"]["name"], st["faction"])) {
+            sys_msg(conn, "公會名重複或不合法。"); return;
+        }
+        load_object(ACCOUNT_D)->save_flag(aid, slot, "guild_books", "0");
+        load_object(ACCOUNT_D)->save_flag(aid, slot, "guild_name", name);
+        sys_msg(conn, "公會「" + name + "」建立成功，收集紀錄歸零。");
+        return;
+    }
+    sys_msg(conn, "公會：" + (gname != "" ? gname : "未加入")
+        + " 環保概念登記" + books + "/50（/guild deposit 登記，滿50 /guild create 名稱）");
+}
+void do_city(int conn, string text) {
+    mapping sess = sessions[conn];
+    int aid = sess["account_id"], slot = sess["slot"];
+    mapping st = load_object(ACCOUNT_D)->load_state(aid, slot);
+    mapping city = load_object(ACCOUNT_D)->query_city();
+    int applied = load_object(ACCOUNT_D)->query_flag_int(aid, slot, "city_rank");
+    string rank = load_object(CONTENT_D)->rank_info(st["merit"], applied)["name"];
+    if (strsrch(text, "comm") >= 0) {
+        // 菁英市民推薦函【Message.cat實測】每人一次
+        if (st["merit"] < 50) { sys_msg(conn, "必須到達菁英市民階級才能申請菁英推薦函。"); return; }
+        if (load_object(ACCOUNT_D)->query_flag(aid, slot, "comm_done") == "1") {
+            sys_msg(conn, "已申請過菁英推薦函，無法再次申請。"); return;
+        }
+        load_object(ACCOUNT_D)->save_flag(aid, slot, "comm_done", "1");
+        load_object(ACCOUNT_D)->add_item(aid, slot, 2191, 1);
+        sys_msg(conn, "菁英推薦函已經放置到背包中。");
+        push_summaries(conn); return;
+    }
+    if (strsrch(text, "apply") >= 0) {
+        int lv = sess["char"]["level"];
+        if (applied < 4) {
+            // 秘書長：高級官員+lv60+9推薦函【對話實測】
+            if (st["merit"] < 200 || lv < 60
+                || load_object(ACCOUNT_D)->query_item_qty(aid, slot, 2191) < 9) {
+                sys_msg(conn, "申請秘書長需高級官員、60等級、9份菁英市民推薦函。"); return;
+            }
+            load_object(ACCOUNT_D)->add_item(aid, slot, 2191, -9);
+            applied = 4;
+        } else if (applied == 4) {
+            if (lv < 70 || st["money"] < 10000000) {
+                sys_msg(conn, "申請副市長需秘書長、70等級、繳交1000萬市政基金。"); return;
+            }
+            st["money"] -= 10000000;
+            load_object(ACCOUNT_D)->save_state(aid, slot, st);
+            applied = 5;
+        } else if (applied == 5) {
+            for (int i = 2375; i <= 2378; i++)
+                if (load_object(ACCOUNT_D)->query_item_qty(aid, slot, i) < 1) {
+                    sys_msg(conn, "申請市長需銀狼、京華、珊璞、出雲大人四個天王信物。"); return;
+                }
+            if (city["mayor"] != "" && city["mayor"] != sess["char"]["name"]) {
+                sys_msg(conn, "本市已產生市長，請於下次再提出申請。"); return;
+            }
+            for (int i = 2375; i <= 2378; i++)
+                load_object(ACCOUNT_D)->add_item(aid, slot, i, -1);
+            city["mayor"] = sess["char"]["name"];
+            load_object(ACCOUNT_D)->save_city(city);
+            load_object(ACCOUNT_D)->add_item(aid, slot, 1953, 1);
+            applied = 6;
+        } else { sys_msg(conn, "已是市長。"); return; }
+        load_object(ACCOUNT_D)->save_flag(aid, slot, "city_rank", "" + applied);
+        sys_msg(conn, "恭喜晉升"
+            + load_object(CONTENT_D)->rank_info(st["merit"], applied)["name"] + "。");
+        return;
+    }
+    if (strsrch(text, "tax") >= 0 || strsrch(text, "gold") >= 0) {
+        if (city["mayor"] != sess["char"]["name"]) {
+            sys_msg(conn, "市長專屬指令（+tax/+gold/+showgold）。"); return;
+        }
+        if (strsrch(text, "showgold") >= 0) {
+            sys_msg(conn, "本城稅收累積" + city["treasury"] + "。"); return;
+        }
+        if (strsrch(text, "gold") >= 0) {
+            if (city["treasury"] < 10000) {
+                sys_msg(conn, "稅收累積10000以上才能領取（現" + city["treasury"] + "）。"); return;
+            }
+            st["money"] += city["treasury"]; city["treasury"] = 0;
+            load_object(ACCOUNT_D)->save_city(city);
+            load_object(ACCOUNT_D)->save_state(aid, slot, st);
+            sys_msg(conn, "領取本城稅收，金錢" + st["money"] + "。"); return;
+        }
+        int n; sscanf(text, "/city tax %d", n);
+        if (n < 5 || n > 9) { sys_msg(conn, "稅收比例 X 為5到9。"); return; }
+        city["tax"] = n; load_object(ACCOUNT_D)->save_city(city);
+        sys_msg(conn, "本城稅收比例調整為" + n + "%。"); return;
+    }
+    sys_msg(conn, "市政：階級" + rank + " 聲望/功績" + st["merit"]
+        + " 市長" + (city["mayor"] != "" ? city["mayor"] : "未產生")
+        + " 稅率" + city["tax"] + "% 稅收" + city["treasury"]
+        + "（/city apply 申請，/city comm 領推薦函）");
+}
 int handle_command(int conn, string text) {
     if (strlen(text) < 1 || text[0] != '/') return 0;
     string cmd; int arg;
@@ -548,6 +710,11 @@ int handle_command(int conn, string text) {
     else if (cmd == "use") do_use(conn, arg);
     else if (cmd == "pickup") do_pickup(conn, arg);
     else if (cmd == "status") do_status(conn);
+    else if (cmd == "dialogue") do_dialogue(conn, arg);
+    else if (cmd == "shops") do_shops(conn);
+    else if (cmd == "buyitem") do_buyitem(conn, arg);
+    else if (cmd == "guild") do_guild(conn, text);
+    else if (cmd == "city") do_city(conn, text);
     else if (cmd == "help") sys_msg(conn, "指令：/mentor技能導師 /learn id /equipskill id /faction citizen|evil|neutral /shop /buy n /sell id /use id /pickup gid /status");
     else return 0;
     return 1;
